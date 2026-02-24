@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Shiv Pratap Raj | Backend & AI Engineer</title>
+  <meta name="description" content="Contact Shiv Pratap Raj for freelance backend development, AI engineering, RAG systems, and GCP deployments. Start a project or request a quote.">
+  <meta name="keywords" content="contact backend developer, hire AI engineer, freelance backend contact">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">Shiv Pratap Raj</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h1>Contact</h1>
+          <p>Have a backend, AI, or cloud project in mind? Send a short description and I’ll get back to you.</p>
+        </div>
+        <div class="contact-form-wrap">
+          <form id="contact-form" class="contact-form" action="#" method="post">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="e.g. Backend API project">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="Brief description of your project, timeline, and what you’re looking for."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p id="form-feedback" class="form-success visually-hidden" role="status"></p>
+          </form>
+          <p style="margin-top:2rem; color: var(--text-muted); font-size: 0.95rem;">
+            Prefer email? Use <a href="mailto:shiv@example.com">shiv@example.com</a>. (Replace with your real address.) For GitHub Pages you can also wire this form to <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> or similar by setting the form <code>action</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Shiv Pratap Raj. Backend & AI Engineer.</p>
+      <p><a href="contact.html">Contact</a> · <a href="projects.html">Projects</a> · <a href="services.html">Services</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

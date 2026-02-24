@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Shiv Pratap Raj | Backend & AI Engineer</title>
+  <meta name="description" content="Case studies: AI recommendation systems, RAG chatbots, cloud-native Django APIs, and vector search migration. Backend and AI engineering projects by Shiv Pratap Raj.">
+  <meta name="keywords" content="Django projects, RAG systems, vector search, GCP, AI recommendation, chatbot, backend case study">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">Shiv Pratap Raj</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h1>Projects</h1>
+          <p>Selected work: problem → solution → tech stack → outcome. Backend systems, AI, and cloud.</p>
+        </div>
+
+        <article id="ai-recommendation" class="project-detail">
+          <h2>AI activity recommendation system</h2>
+          <p class="project-meta">Recommendation engine · Embeddings · Vector database</p>
+          <h4>Problem</h4>
+          <p>Product needed personalized activity suggestions at scale. Rule-based filters were rigid and didn’t adapt to user behavior or content semantics.</p>
+          <h4>Solution</h4>
+          <p>Designed and implemented an embeddings-based recommendation pipeline: activity and user preference vectors stored in a vector database, with similarity search and ranking logic. Integrated with existing Django API and background jobs for embedding updates.</p>
+          <h4>Tech stack</h4>
+          <ul>
+            <li>Python, Django</li>
+            <li>Embedding model (sentence/document embeddings)</li>
+            <li>Vector database for similarity search</li>
+            <li>REST API endpoints for recommendations</li>
+          </ul>
+          <div class="tech-stack">
+            <span>Python</span>
+            <span>Django</span>
+            <span>Embeddings</span>
+            <span>Vector DB</span>
+            <span>REST API</span>
+          </div>
+          <h4>Outcome</h4>
+          <p>Personalized, semantically relevant recommendations; reduced manual rule maintenance; foundation for A/B tests and future ranking improvements.</p>
+        </article>
+
+        <article id="chatbot-memory" class="project-detail">
+          <h2>Personalized chatbot with user context memory</h2>
+          <p class="project-meta">RAG · LLM · Conversation memory</p>
+          <h4>Problem</h4>
+          <p>Support and product guidance required a chatbot that remembered user context and past conversations, and could answer from internal docs without hallucinating.</p>
+          <h4>Solution</h4>
+          <p>Built a RAG-backed chatbot with per-user conversation memory: stored dialogue history and optional user profile context, retrieved relevant chunks from a vector index, and passed them into the LLM for grounded, context-aware responses. FastAPI service with clear separation between retrieval, memory, and generation.</p>
+          <h4>Tech stack</h4>
+          <ul>
+            <li>FastAPI (chat and admin endpoints)</li>
+            <li>Vector store for document chunks</li>
+            <li>LLM integration with structured prompts</li>
+            <li>User/session and conversation persistence</li>
+          </ul>
+          <div class="tech-stack">
+            <span>FastAPI</span>
+            <span>RAG</span>
+            <span>LLM</span>
+            <span>Vector search</span>
+            <span>PostgreSQL</span>
+          </div>
+          <h4>Outcome</h4>
+          <p>Context-aware answers with lower hallucination; improved support deflection and consistent product guidance; reusable pattern for other conversational flows.</p>
+        </article>
+
+        <article id="django-cicd" class="project-detail">
+          <h2>Cloud-native Django API with CI/CD on GCP</h2>
+          <p class="project-meta">Django REST · GCP · CI/CD · Cloud Run / GKE</p>
+          <h4>Problem</h4>
+          <p>Existing Django REST API needed reliable cloud hosting, automated deployments, and health monitoring without large DevOps overhead.</p>
+          <h4>Solution</h4>
+          <p>Architected and deployed the API on GCP (Cloud Run or GKE depending on needs), with CI/CD pipelines for test, build, and deploy. Added health checks, structured logging, and environment-based config. Database and secrets managed via GCP services.</p>
+          <h4>Tech stack</h4>
+          <ul>
+            <li>Django REST Framework</li>
+            <li>GCP (Cloud Run / GKE, Cloud SQL, Secret Manager)</li>
+            <li>CI/CD (GitHub Actions or Cloud Build)</li>
+            <li>Containers (Docker)</li>
+          </ul>
+          <div class="tech-stack">
+            <span>Django</span>
+            <span>DRF</span>
+            <span>GCP</span>
+            <span>Docker</span>
+            <span>CI/CD</span>
+          </div>
+          <h4>Outcome</h4>
+          <p>Stable, repeatable deployments; faster iteration; scalable backend ready for production traffic and future features.</p>
+        </article>
+
+        <article id="ai-search-migration" class="project-detail">
+          <h2>AI search migration: Pinecone → Azure AI Search</h2>
+          <p class="project-meta">Vector search · Migration · Azure AI Search</p>
+          <h4>Problem</h4>
+          <p>Existing AI search relied on Pinecone. Requirements shifted toward lower latency, tighter cost control, and alignment with an Azure-centric stack.</p>
+          <h4>Solution</h4>
+          <p>Led migration from Pinecone to Azure AI Search: mapped index schema and embedding flow, wrote migration scripts for existing vectors, updated application code to use Azure AI Search APIs, and tuned indexing and query settings. Validated relevance and latency against the previous setup.</p>
+          <h4>Tech stack</h4>
+          <ul>
+            <li>Azure AI Search (vector + hybrid search)</li>
+            <li>Python SDK and REST API</li>
+            <li>Embedding pipeline (unchanged or adapted)</li>
+            <li>Migration scripts and validation</li>
+          </ul>
+          <div class="tech-stack">
+            <span>Azure AI Search</span>
+            <span>Python</span>
+            <span>Vector search</span>
+            <span>Migration</span>
+          </div>
+          <h4>Outcome</h4>
+          <p>Unified search on Azure with predictable cost and latency; retained or improved relevance; documented migration pattern for future services.</p>
+        </article>
+
+        <div class="cta-strip">
+          <h2>Have a similar challenge?</h2>
+          <p>Backend, AI, or cloud—I can help scope and build it.</p>
+          <a href="contact.html" class="btn btn-primary">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Shiv Pratap Raj. Backend & AI Engineer.</p>
+      <p><a href="contact.html">Contact</a> · <a href="projects.html">Projects</a> · <a href="services.html">Services</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

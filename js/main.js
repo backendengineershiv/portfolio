@@ -48,26 +48,71 @@
     });
   }
 
-  // Contact form: no backend on GitHub Pages — show success + mailto hint
+  // Contact form: submit to Formspree (AJAX) when configured; otherwise show mailto fallback
   var form = document.getElementById('contact-form');
   var feedback = document.getElementById('form-feedback');
 
   if (form && feedback) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var action = (form.getAttribute('action') || '').trim();
+      var isFormspree = action.indexOf('formspree.io') !== -1 && action.indexOf('YOUR_FORMSPREE_ID') === -1;
+
+      if (isFormspree) {
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+        }
+        feedback.classList.remove('form-error', 'form-success', 'visually-hidden');
+        feedback.classList.add('form-success');
+        feedback.setAttribute('aria-live', 'polite');
+        feedback.textContent = 'Sending…';
+        feedback.classList.remove('visually-hidden');
+
+        var formData = new FormData(form);
+        fetch(action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.ok) {
+              feedback.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+              form.reset();
+            } else {
+              feedback.classList.remove('form-success');
+              feedback.classList.add('form-error');
+              feedback.textContent = 'Something went wrong. Please try again or email backendengineershiv@gmail.com.';
+            }
+          })
+          .catch(function () {
+            feedback.classList.remove('form-success');
+            feedback.classList.add('form-error');
+            feedback.textContent = 'Something went wrong. Please try again or email backendengineershiv@gmail.com.';
+          })
+          .then(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Send message';
+            }
+          });
+        return;
+      }
+
       var name = (document.getElementById('name') && document.getElementById('name').value) || '';
       var email = (document.getElementById('email') && document.getElementById('email').value) || '';
       var subject = (document.getElementById('subject') && document.getElementById('subject').value) || 'Portfolio contact';
       var message = (document.getElementById('message') && document.getElementById('message').value) || '';
 
-      // Optional: open mailto so user can send from their client
-      var mailto = 'mailto:shiv@example.com?subject=' + encodeURIComponent(subject) +
+      var mailto = 'mailto:backendengineershiv@gmail.com?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
 
       feedback.classList.remove('form-error', 'form-success', 'visually-hidden');
       feedback.classList.add('form-success');
       feedback.setAttribute('aria-live', 'polite');
-      feedback.innerHTML = 'Thanks. Your message is ready to send. <a href="' + mailto + '" class="btn btn-secondary" style="margin-top:0.5rem;display:inline-block;">Open in email client</a>';
+      feedback.innerHTML = 'Formspree not set up yet. <a href="' + mailto + '" class="btn btn-secondary" style="margin-top:0.5rem;display:inline-block;">Open in email client</a> to send.';
     });
   }
 })();
